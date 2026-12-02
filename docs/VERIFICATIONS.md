@@ -146,3 +146,10 @@ Les fichiers du jeu sont publiés à la racine du dépôt, sur `main`. GitHub Pa
 J1 : **20 novembre 2026 au soir**, tag `jalon-1`. J2 : **18 décembre 2026 au soir**, tag `final`, API fonctionnelle, README complété et capsule individuelle de 4 à 5 minutes sur Cyberlearn. Les horaires précis relèvent de Cyberlearn. Aucun tag de remise n’a encore été créé.
 
 Les documents Word de remise doivent donner les liens du dépôt, du jeu et le tag. La vidéo, les conversations et les données personnelles restent hors du dépôt public. Ces étapes de remise sont à réaliser par l’étudiant ; elles ne sont pas accomplies par la création de cette première version.
+
+
+## 2 décembre 2026 — Suite au retour de J1
+
+La [fiche avant/après](EVOLUTION_INTERFACE.md) compare les sources historiques 0.2.1 et 0.3.0 sans les modifier. Même secret rouge–rouge–bleu–vert, même proposition rouge–bleu–rouge–vert : attendu et obtenu dans les deux cas, 2 bien placées, 2 mal placées, un essai et une ligne d’historique. Captures enregistrées lors du rejeu sur ordinateur dans le navigateur intégré de Codex. Le bénéfice visuel est décrit sans mesure de vitesse ni nouvel essai mobile.
+
+La page publique tests/browser.html, jeu 0.4.0 / API 0.2, révision e2413fec82127324d572f998e1e0530fd8772832, a affiché 76 vérifications réussies et 0 échec. Cette mise à jour modifie uniquement la documentation ; les résultats du moteur datés précédemment ne sont pas présentés comme réexécutés. Le tag jalon-1 reste conservé.

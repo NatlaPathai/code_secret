@@ -12,6 +12,8 @@ Les règles apparaissent au-dessus du plateau. Sur ordinateur, les essais sont �
 
 La partie est perdue lors de l’actualisation de la page. Le fonctionnement hors ligne, l’installation comme application et les bonus du robot et de la démonstration avec code imposé dans l’interface ne sont pas disponibles. Les deux bonus ont été reportés à la demande de l’utilisateur.
 
+Le retour d’évaluation de J1 indique **J1 acquis**. La priorité documentaire pour J2 est traitée dans la [comparaison avant/après de la sélection des couleurs](docs/EVOLUTION_INTERFACE.md), avec versions historiques, même scénario, résultats et captures.
+
 ## Commencer
 
 Pour jouer en ligne, aucune installation n’est nécessaire :
@@ -53,6 +55,8 @@ Ces contrôles couvrent les exemples du contrat, les répétitions, les refus et
 | Imposer rouge–rouge–bleu–vert, puis proposer rouge–bleu–rouge–vert | 2 bien placées, 2 mal placées, 1 essai ; mêmes indices à l’écran | Conforme dans l’API et l’historique visible |
 | Pendant une partie, envoyer un tableau de trois couleurs | Refus invalid-length ; compteur et historique conservés | Code attendu, aucun essai consommé |
 | Imposer quatre rouges, jouer neuf fois quatre bleus, puis quatre rouges | Victoire au dixième essai, dix lignes dans l’historique | État won, compteur à 10, résultat 4/0 et message de victoire |
+
+Rejoués le **2 décembre 2026** sur la révision publiée [e2413fe](https://github.com/NatlaPathai/code_secret/commit/e2413fec82127324d572f998e1e0530fd8772832), ces mêmes contrôles ont de nouveau donné **76 réussites, 0 échec** dans le navigateur intégré de Codex.
 
 Ces observations proviennent de tests automatisés exécutés par Codex. Elles sont distinguées des essais personnels du joueur et ne remplacent pas un essai sur téléphone réel.
 
@@ -109,9 +113,9 @@ J’ai essayé le jeu d’un camarade et je n’ai pas rencontré de problème d
 
 Les vérifications réalisées ne prouvent pas l’absence de tout défaut. Mon essai sur smartphone est rattaché à la version **0.4.0**, après le réagencement du **11 novembre 2026**. Mes choix d’ergonomie et mon retour sur le jeu d’un camarade sont également décrits ci-dessus.
 
-Un essai avec lecteur d’écran et une vérification dans un second navigateur sur ordinateur restent non réalisés. Firefox sur téléphone a bien été essayé, comme indiqué ci-dessus. Les contrôles complémentaires ne constituent pas des exigences supplémentaires ajoutées aux critères d’évaluation.
+Un essai avec lecteur d’écran reste non réalisé. Le rapport d’évaluation de J1 apporte une vérification externe : 97 résultats sur cinq configurations utilisant Chromium, Firefox et WebKit, dont deux formats tactiles simulés ; 91 réussites, 6 observations et aucun écart. Ces essais viennent de l’évaluation, pas de mes essais personnels. Les observations portent sur le secret masqué après défaite et l’absence de raccourcis de couleur, qui ne sont pas des exigences communes. Firefox sur téléphone réel a bien été essayé personnellement, comme indiqué ci-dessus.
 
-Je n’ai rencontré aucun problème lors de mes essais de mon propre jeu. Aucun défaut fonctionnel nécessitant une correction du moteur n’a non plus été constaté lors de l’audit de l’API par Codex. Un contrôle susceptible de produire un faux positif a été renforcé dans les tests ; le détail figure dans l’historique. Il reste à clarifier avec l’enseignant la preuve adaptée pour l’exigence de correction, si aucun défaut du jeu n’est rencontré. Aucune correction de jeu fictive n’est revendiquée.
+Je n’ai rencontré aucun problème lors de mes essais de mon propre jeu. Aucun défaut fonctionnel nécessitant une correction du moteur n’a non plus été constaté lors de l’audit de l’API par Codex. Un contrôle susceptible de produire un faux positif a été renforcé dans les tests ; le détail figure dans l’historique. Le retour de J1 demande surtout d’illustrer une évolution réelle avec le même geste avant/après. La [fiche de comparaison](docs/EVOLUTION_INTERFACE.md) documente désormais le remplacement des listes déroulantes, avec le même essai rejoué le 2 décembre dans les versions 0.2.1 et 0.3.0, les captures et le bénéfice visuel observé. Le renforcement de l’assertion reste présenté comme une amélioration des tests ; aucune exécution rétrospective ne démontre qu’il corrigeait un défaut du jeu.
 
 ## Se repérer et reprendre le projet
 
@@ -124,10 +128,11 @@ Je n’ai rencontré aucun problème lors de mes essais de mon propre jeu. Aucun
 | [tests/engine.test.js](tests/engine.test.js) | Tests du moteur, dont le comptage exhaustif des indices |
 | [AGENTS.md](AGENTS.md) | Consignes durables pour travailler avec Codex |
 | [docs/VERIFICATIONS.md](docs/VERIFICATIONS.md) | Historique des choix et preuves de vérification |
+| [docs/EVOLUTION_INTERFACE.md](docs/EVOLUTION_INTERFACE.md) | Comparaison réelle avant/après de la sélection des couleurs |
 
 Sources pédagogiques fournies : *Projet — Code secret en couleurs*, édition 2.2, annexe **code-couleurs-1.0** ; *API commune de test*, contrat **0.2**, édition Google 1.5 ; *Évaluation du projet*, version 1.3 ; *Atelier 4 du 11 novembre 2026*, édition 1.25. Les documents pédagogiques ne sont pas publiés dans ce dépôt. L’énoncé et le contrat définissent les règles communes.
 
-Pour la remise : J1 le **20 novembre 2026** avec le tag jalon-1 ; J2 le **18 décembre 2026** avec le tag final. Les horaires précis sont sur Cyberlearn. Les tags de remise, le document de liens et la vidéo restent à préparer ; les observations personnelles doivent correspondre à la version effectivement remise.
+Le [tag jalon-1](https://github.com/NatlaPathai/code_secret/releases/tag/jalon-1) et la release J1 ont été créés ; le retour reçu indique J1 acquis. Cette version de remise reste conservée. Pour J2, prévu le **18 décembre 2026**, préparer la vidéo, actualiser le document de liens et la documentation selon la version finale, puis créer le tag final après les dernières vérifications. Les modalités et horaires précis sont sur Cyberlearn ; les observations personnelles doivent correspondre à la version effectivement remise.
 
 ## Aide et suivi
 
