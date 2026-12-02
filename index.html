@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#183c35">
   <meta name="description" content="Un code de quatre couleurs, dix essais pour le découvrir. Un jeu de logique gratuit inspiré du Mastermind.">
   <title>Code secret — Le jeu des couleurs</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./engine.js" defer></script>
-  <script src="./app.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=0.5.0">
+  <script src="./engine.js?v=0.5.0" defer></script>
+  <script src="./app.js?v=0.5.0" defer></script>
 </head>
 <body>
   <div class="page">
@@ -22,11 +22,11 @@
       <section class="guide rules-top" aria-labelledby="guide-title">
         <div class="rules-summary"><p class="eyebrow">Les règles du jeu</p><h2 id="guide-title">Quatre couleurs à retrouver en dix essais</h2><p>Le code contient <strong>4 couleurs parmi 6</strong>, avec <strong>répétitions autorisées</strong>. Retrouvez les couleurs dans le bon ordre.</p></div>
         <div class="rules-hints"><div class="hint"><span class="marker exact" aria-hidden="true"></span><div><h3>Bien placée</h3><p>Bonne couleur, bonne position.</p></div></div><div class="hint"><span class="marker elsewhere" aria-hidden="true"></span><div><h3>Mal placée</h3><p>Couleur présente, à une autre position.</p></div></div></div>
-        <details class="rules-details"><summary>Toutes les règles et un exemple</summary><p>Les indices donnent deux nombres, sans désigner les positions. Chaque pion compte une seule fois : les bien placés d’abord, puis les mal placés. Une proposition refusée ne consomme aucun essai. Quatre couleurs bien placées donnent la victoire, même au dixième essai. Après dix essais sans victoire, la partie est perdue. Le code reste caché. « Nouvelle partie » remet les essais et les choix à zéro.</p><ul id="palette" class="palette" aria-label="Couleurs autorisées"></ul><p>Exemple : pour le code rouge–rouge–bleu–vert, proposer quatre rouges donne <strong>2 bien placées et 0 mal placée</strong>. Les deux rouges supplémentaires ne comptent pas.</p></details>
+        <details class="rules-details"><summary>Toutes les règles et un exemple</summary><p>Les indices donnent deux nombres, sans désigner les positions. Chaque pion compte une seule fois : les bien placés d’abord, puis les mal placés. Une proposition refusée ne consomme aucun essai. Quatre couleurs bien placées donnent la victoire, même au dixième essai. Après dix essais sans victoire, la partie est perdue. <span id="end-code-rule">Le code reste caché pendant la partie, puis apparaît à la fin.</span> « Nouvelle partie » remet les essais et les choix à zéro.</p><ul id="palette" class="palette" aria-label="Couleurs autorisées"></ul><p>Exemple : pour le code rouge–rouge–bleu–vert, proposer quatre rouges donne <strong>2 bien placées et 0 mal placée</strong>. Les deux rouges supplémentaires ne comptent pas.</p></details>
       </section>
       <section class="board" aria-labelledby="board-title">
         <div class="board-heading"><h2 id="board-title">Votre partie</h2><span id="counter">0 / 10 essais</span></div>
-        <div class="game-controls"><div class="secret" aria-label="Le code de quatre couleurs reste caché"><span>?</span><span>?</span><span>?</span><span>?</span></div><p id="status" class="status" role="status" aria-live="polite">Prêt à relever le défi ? Commencez une partie.</p><button id="new-game" class="button secondary" type="button">Commencer une partie</button></div>
+        <div class="game-controls"><div class="secret" role="group" aria-label="Le code de quatre couleurs reste caché"><span>?</span><span>?</span><span>?</span><span>?</span></div><p id="status" class="status" role="status" aria-live="polite">Prêt à relever le défi ? Commencez une partie.</p><button id="new-game" class="button secondary" type="button">Commencer une partie</button></div>
         <div class="game-columns">
           <section class="attempts-panel" aria-labelledby="attempts-title"><div class="history-heading"><h3 id="attempts-title">Vos essais</h3><span>Du premier au dernier</span></div><p id="empty" class="empty">Vos combinaisons et leurs indices apparaîtront ici.</p><ol id="history" aria-label="Historique des propositions"></ol></section>
           <form class="proposal-panel" id="guess-form" novalidate>
@@ -35,6 +35,7 @@
               <div class="slots" id="slots"></div>
               <p id="color-instruction" class="color-instruction" aria-live="polite">Sélectionnez un emplacement, puis sa couleur.</p>
               <div id="color-buttons" class="color-buttons" role="group" aria-label="Choisir une couleur"></div>
+              <p id="keyboard-help" class="keyboard-help">Clavier : placez le focus sur un emplacement avec Tab ou les flèches, puis utilisez les touches 1 à 6 indiquées sur les couleurs. Retour arrière ou Suppr efface cet emplacement.</p>
               <button id="clear-position" class="clear-position" type="button">Effacer cet emplacement</button>
             </fieldset>
             <p id="error" class="error" role="alert"></p>
@@ -43,7 +44,7 @@
         </div>
       </section>
     </main>
-    <footer>Inspiré du Mastermind · Règles code-couleurs-1.0 <span>Version 0.4.0</span></footer>
+    <footer>Inspiré du Mastermind · Règles code-couleurs-1.0 <span>Version 0.5.0</span></footer>
   </div>
   <noscript>Ce jeu nécessite JavaScript. Activez-le dans votre navigateur pour jouer.</noscript>
 </body>

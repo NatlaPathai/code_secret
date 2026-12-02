@@ -42,7 +42,12 @@
     let secret = null;
     let state = { status: 'not-started', attempts: 0, history: [], lastGuess: null, lastResult: null, lastError: null };
     const getState = () => copy(state);
-    function emit() { onChange(getState()); return getState(); }
+    function emit() {
+      // Copie réservée au rendu de fin de partie ; aucun ajout à l’état public de l’API.
+      const finishedCode = ['won', 'lost'].includes(state.status) ? [...secret] : null;
+      onChange(getState(), finishedCode);
+      return getState();
+    }
     return {
       version: '0.2',
       getConfig: () => ({ apiVersion: '0.2', rulesVersion: 'code-couleurs-1.0', secretLength: 4, maxAttempts: 10, allowDuplicates: true, colors: [...COLORS] }),

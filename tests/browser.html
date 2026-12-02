@@ -1,7 +1,7 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vérifications du navigateur — Code secret</title>
 <style>body{font:16px system-ui;color:#183c35;background:#f6f5ee;max-width:1100px;margin:30px auto;padding:0 18px}li{margin:12px 0}iframe{width:100%;height:900px;border:1px solid #ccd4c8;border-radius:12px}a{color:inherit}.fail{color:#a12d2f}</style>
-<h1>Vérifications du navigateur</h1><p>Version 0.4.0 · API commune 0.2. Ces essais automatisés complètent la vérification manuelle de l’interface.</p>
+<h1>Vérifications du navigateur</h1><p>Version 0.5.0 · API commune 0.2. Ces essais automatisés complètent la vérification manuelle de l’interface.</p>
 <p id="summary" role="status">Vérifications en cours…</p><ol id="results"></ol><a href="../index.html">Retour au jeu</a><div id="host"></div>
 <script src="./contract-checks.js"></script>
 <script>
@@ -57,6 +57,44 @@
     check('Victoire au dixième : état won et message de victoire.',api.getState().status==='won'&&$('status').textContent.includes('Code trouvé en 10 essais')&&$('history').children.length===10);
     await api.startGame(options);await api.submitGuess(['rouge','bleu','rouge','vert']);
     await window.runContractChecks({frame,open,check});
+
+    check('P07 contrat : le code reste masqué après une défaite en mode test.',await (async()=>{const testAPI=frame.contentWindow.codeSecretTest,testOptions=new frame.contentWindow.Object();testOptions.secret=Array(4).fill('rouge');await testAPI.startGame(testOptions);for(let i=0;i<10;i++)await testAPI.submitGuess(Array(4).fill('bleu'));return frame.contentDocument.querySelector('.secret').textContent==='????'&&!('secret' in testAPI.getState())&&!('solution' in testAPI.getState());})());
+    // Le vrai index est chargé en mode normal, avec un tirage déterministe dans cette seule fenêtre de test.
+    const normalHTML=await (await fetch('../index.html')).text();
+    await new Promise(resolve=>{frame.onload=resolve;frame.srcdoc=normalHTML.replace('<head>','<head><base href="'+new URL('../',location.href).href+'"><script>Math.random=()=>0;<\/script>');});
+    const normal=frame.contentDocument,nwin=frame.contentWindow,n=id=>normal.getElementById(id);
+    const key=(target,value,extra={})=>target.dispatchEvent(new nwin.KeyboardEvent('keydown',{key:value,bubbles:true,cancelable:true,...extra}));
+    const secretColors=()=>[...normal.querySelectorAll('.secret .token')].map(t=>t.classList[1]);
+    check('P07 normal : aucun code exposé avant le démarrage, aucune API de test.',normal.querySelector('.secret').textContent==='????'&&typeof nwin.codeSecretTest==='undefined');
+    n('new-game').click();await Promise.resolve();
+    n('position-3').focus();key(n('position-3'),'2');
+    check('K02 : Tab/focus puis 2 colore uniquement la troisième case en bleu, sans essai.',n('position-3').dataset.color==='bleu'&&n('position-1').dataset.color===''&&n('position-2').dataset.color===''&&n('position-4').dataset.color===''&&n('position-3').getAttribute('aria-pressed')==='true'&&n('counter').textContent==='0 / 10 essais');
+    const palette=['rouge','bleu','vert','jaune','orange','violet'];
+    check('K02 : les six raccourcis suivent la palette et conservent la case au focus.',palette.every((color,i)=>{key(n('position-3'),String(i+1));return n('position-3').dataset.color===color&&normal.activeElement===n('position-3')&&n('counter').textContent==='0 / 10 essais';}));
+    key(n('position-3'),'1',{ctrlKey:true});key(n('position-3'),'2',{altKey:true});key(n('position-3'),'3',{metaKey:true});key(n('position-3'),'ArrowRight',{shiftKey:true});key(n('position-3'),'7');
+    check('K02 : les combinaisons système et les touches inconnues ne modifient pas le choix.',n('position-3').dataset.color==='violet');
+    key(n('position-3'),'5',{shiftKey:true});
+    check('K02 : un chiffre produit avec Maj sur un clavier AZERTY est accepté.',n('position-3').dataset.color==='orange'&&normal.activeElement===n('position-3'));
+    key(n('position-3'),'Delete');
+    check('K02 : Supprimer efface uniquement la case au focus.',n('position-3').dataset.color===''&&n('selected-count').textContent==='0/4 couleurs choisies');
+    n('position-2').focus();key(n('position-2'),'ArrowRight');key(n('position-3'),'2');
+    check('K02 : les flèches déplacent le focus et le raccourci suit la nouvelle case.',normal.activeElement===n('position-3')&&n('position-3').dataset.color==='bleu'&&n('position-2').dataset.color==='');
+    normal.querySelector('[data-color-choice="rouge"]').focus();key(normal.activeElement,'1');
+    check('K02 : un raccourci hors des emplacements ne modifie pas la proposition.',n('position-3').dataset.color==='bleu');
+    for(let p=1;p<=4;p++){n('position-'+p).focus();key(n('position-'+p),'1');}
+    n('submit').click();await Promise.resolve();
+    check('P07 normal : victoire, code révélé avec quatre pastilles et noms accessibles.',n('status').dataset.status==='won'&&JSON.stringify(secretColors())===JSON.stringify(Array(4).fill('rouge'))&&normal.querySelector('.secret').getAttribute('aria-label').includes('Rouge')&&n('counter').textContent==='1 / 10 essais');
+    n('new-game').click();await Promise.resolve();
+    check('P07 normal : nouvelle partie masque le code et efface les anciens choix.',normal.querySelector('.secret').textContent==='????'&&n('selected-count').textContent==='0/4 couleurs choisies'&&n('history').children.length===0);
+    for(let p=1;p<=4;p++){n('position-'+p).click();normal.querySelector('[data-color-choice="bleu"]').click();}
+    for(let i=0;i<9;i++){n('submit').click();await Promise.resolve();}
+    check('P07 normal : au neuvième essai perdant, le code est toujours masqué.',n('status').dataset.status==='playing'&&n('counter').textContent==='9 / 10 essais'&&normal.querySelector('.secret').textContent==='????');
+    n('submit').click();await Promise.resolve();
+    check('P07 normal : après dix essais perdants, le code rouge est révélé et la partie verrouillée.',nwin.getComputedStyle(normal.querySelector('.secret .token')).backgroundColor===nwin.getComputedStyle(normal.querySelector('[data-color-choice="rouge"] .token')).backgroundColor&&n('status').dataset.status==='lost'&&JSON.stringify(secretColors())===JSON.stringify(Array(4).fill('rouge'))&&n('counter').textContent==='10 / 10 essais'&&n('choices').disabled&&n('submit').disabled);
+    const ended=normal.querySelector('#slots').textContent;key(n('position-1'),'1');
+    check('K02 : aucun raccourci ne modifie une partie terminée.',normal.querySelector('#slots').textContent===ended&&n('history').children.length===10);
+    n('new-game').click();await Promise.resolve();
+    check('P07 normal : redémarrer après une défaite masque de nouveau la solution.',normal.querySelector('.secret').textContent==='????'&&n('counter').textContent==='0 / 10 essais'&&n('history').children.length===0);
     summary.textContent=`${passed} vérifications réussies ; ${failed} échec(s).`;
     summary.dataset.complete='true';
   }catch(error){summary.textContent='Erreur de vérification : '+error.message;summary.className='fail';summary.dataset.complete='true';}

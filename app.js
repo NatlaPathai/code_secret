@@ -7,6 +7,7 @@
   const draft = ['', '', '', ''];
   let activePosition = 0;
   const testMode = new URLSearchParams(window.location.search).getAll('test').includes('1');
+  if (testMode) $('end-code-rule').textContent = 'Le code reste masqué dans ce mode de test.';
   function updateSelectedCount() {
     positions.forEach((button, i) => {
       const color = draft[i];
@@ -34,7 +35,18 @@
     el.title = labels[color];
     return el;
   }
-  function render(state) {
+  function render(state, finishedCode = null) {
+    const revealed = !testMode && finishedCode !== null;
+    const secretDisplay = document.querySelector('.secret');
+    secretDisplay.replaceChildren();
+    if (revealed) finishedCode.forEach(color => secretDisplay.append(token(color)));
+    else for (let i = 0; i < 4; i++) {
+      const hidden = document.createElement('span'); hidden.textContent = '?'; secretDisplay.append(hidden);
+    }
+    secretDisplay.dataset.revealed = String(revealed);
+    secretDisplay.setAttribute('aria-label', revealed
+      ? `Le code était : ${finishedCode.map(color => labels[color]).join(', ')}`
+      : 'Le code de quatre couleurs reste caché');
     const playing = state.status === 'playing';
     $('counter').textContent = `${state.attempts} / 10 essais`;
     $('choices').disabled = !playing;
@@ -44,7 +56,9 @@
       'not-started': 'Prêt à relever le défi ? Commencez une partie.',
       playing: `${10 - state.attempts} essai${10 - state.attempts > 1 ? 's' : ''} restant${10 - state.attempts > 1 ? 's' : ''}. À vous de jouer.`,
       won: `Code trouvé en ${state.attempts} essai${state.attempts > 1 ? 's' : ''}. Bien joué !`,
-      lost: 'Les dix essais sont épuisés. Réessayez avec un nouveau code !'
+      lost: revealed
+        ? `Les dix essais sont épuisés. Le code était : ${finishedCode.map(color => labels[color]).join(' – ')}. Réessayez !`
+        : 'Les dix essais sont épuisés. Réessayez avec un nouveau code !'
     }[state.status];
     $('status').dataset.status = state.status;
     $('error').textContent = state.lastError ? state.lastError.message : '';
@@ -79,8 +93,21 @@
     preview.setAttribute('aria-hidden', 'true');
     const name = document.createElement('span'); name.className = 'position-color';
     button.append(title, preview, name);
-    button.addEventListener('click', () => { activePosition = i; updateSelectedCount(); });
+    const selectPosition = () => { activePosition = i; updateSelectedCount(); };
+    button.addEventListener('click', selectPosition);
+    button.addEventListener('focus', selectPosition);
+    button.setAttribute('aria-describedby', 'keyboard-help');
     button.addEventListener('keydown', event => {
+      const colorIndex = ['1', '2', '3', '4', '5', '6'].indexOf(event.key);
+      if (game.getState().status !== 'playing' || event.ctrlKey || event.altKey || event.metaKey || event.isComposing
+        || (event.shiftKey && colorIndex === -1)) return;
+      if (colorIndex !== -1 || event.key === 'Backspace' || event.key === 'Delete') {
+        event.preventDefault();
+        activePosition = i;
+        draft[i] = colorIndex === -1 ? '' : colors[colorIndex];
+        updateSelectedCount();
+        return;
+      }
       const moves = { ArrowRight: (i + 1) % 4, ArrowLeft: (i + 3) % 4, Home: 0, End: 3 };
       if (Object.hasOwn(moves, event.key)) {
         event.preventDefault(); activePosition = moves[event.key];
@@ -89,13 +116,15 @@
     });
     $('slots').append(button); positions.push(button);
   }
-  colors.forEach(color => {
+  colors.forEach((color, colorIndex) => {
     const button = document.createElement('button'); button.type = 'button';
     button.className = 'color-choice'; button.dataset.colorChoice = color;
     button.setAttribute('aria-label', labels[color]);
     const preview = token(color); preview.setAttribute('aria-hidden', 'true');
     const name = document.createElement('span'); name.textContent = labels[color];
-    button.append(preview, name);
+    const shortcut = document.createElement('kbd');
+    shortcut.textContent = String(colorIndex + 1); shortcut.setAttribute('aria-hidden', 'true');
+    button.append(preview, name, shortcut);
     button.addEventListener('click', () => { draft[activePosition] = color; updateSelectedCount(); });
     $('color-buttons').append(button);
   });

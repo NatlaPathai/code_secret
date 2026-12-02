@@ -107,3 +107,27 @@ test('tous les codes de quatre couleurs, avec une référence par fréquences', 
     if (result.wellPlaced !== exact || result.misplaced !== total-exact) assert.fail(JSON.stringify({secret:codes[s],guess:codes[g],result,expected:{wellPlaced:exact,misplaced:total-exact}}));
   }
 });
+
+test('le rendu reçoit le code uniquement après la fin, sans fuite dans l’état public', async () => {
+  const notifications = [];
+  const game = createGame((state, finishedCode) => notifications.push({state, finishedCode}));
+  await game.startGame({secret:[R,R,B,V]});
+  assert.equal(notifications.at(-1).finishedCode,null);
+  await game.submitGuess([R,B,R,V]);
+  assert.equal(notifications.at(-1).finishedCode,null);
+  await game.submitGuess([R,R,B,V]);
+  assert.deepEqual(notifications.at(-1).finishedCode,[R,R,B,V]);
+  notifications.at(-1).finishedCode.fill(O);
+  await game.submitGuess(null);
+  assert.deepEqual(notifications.at(-1).finishedCode,[R,R,B,V]);
+  assert.equal('secret' in game.getState(),false);
+  assert.equal('solution' in game.getState(),false);
+  await game.startGame({secret:repeat(R)});
+  assert.equal(notifications.at(-1).finishedCode,null);
+  for(let i=0;i<10;i++) await game.submitGuess(repeat(B));
+  assert.deepEqual(notifications.at(-1).finishedCode,repeat(R));
+  assert.equal(game.getState().status,'lost');
+  assert.equal('secret' in game.getState(),false);
+  await game.startGame();
+  assert.equal(notifications.at(-1).finishedCode,null);
+});

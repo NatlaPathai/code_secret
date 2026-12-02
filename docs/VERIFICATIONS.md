@@ -153,3 +153,10 @@ Les documents Word de remise doivent donner les liens du dépôt, du jeu et le t
 La [fiche avant/après](EVOLUTION_INTERFACE.md) compare les sources historiques 0.2.1 et 0.3.0 sans les modifier. Même secret rouge–rouge–bleu–vert, même proposition rouge–bleu–rouge–vert : attendu et obtenu dans les deux cas, 2 bien placées, 2 mal placées, un essai et une ligne d’historique. Captures enregistrées lors du rejeu sur ordinateur dans le navigateur intégré de Codex. Le bénéfice visuel est décrit sans mesure de vitesse ni nouvel essai mobile.
 
 La page publique tests/browser.html, jeu 0.4.0 / API 0.2, révision e2413fec82127324d572f998e1e0530fd8772832, a affiché 76 vérifications réussies et 0 échec. Cette mise à jour modifie uniquement la documentation ; les résultats du moteur datés précédemment ne sont pas présentés comme réexécutés. Le tag jalon-1 reste conservé.
+
+
+## 2 décembre 2026 — P07 et K02, version 0.5.0
+
+À la demande de l’auteur : révélation du code après la fin en jeu normal ; raccourcis 1 à 6 sur la case au focus, y compris après Tab et avec Maj pour les chiffres AZERTY. Le mode ?test=1 garde le code masqué et le contrat API 0.2 reste inchangé. Les cas attendus avant modification et les observations avant/après figurent dans la [fiche P07/K02](P07_K02.md).
+
+Vérifications locales : 17 tests du moteur réussis, dont le contrôle exhaustif et la copie du code de fin ; 91 contrôles dans le navigateur réussis, 0 échec. Essai avec les vraies commandes du navigateur : démarrage, Tab, Tab, 2 cible uniquement la troisième case ; après dix propositions perdantes, les pastilles affichent le code et le redémarrage les masque. Formats 390 × 844 et 320 × 568 inspectés, sans débordement horizontal observé. Aucun nouvel essai sur téléphone réel. Le site publié et le tag jalon-1 ne sont pas modifiés par cette vérification locale.

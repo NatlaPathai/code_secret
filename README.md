@@ -6,9 +6,9 @@ Jeu de logique solo inspiré du Mastermind : retrouvez un code de quatre couleur
 
 ## État actuel
 
-La version du jeu est **0.4.0** et son interface de test (API), qui permet de piloter la partie depuis le navigateur, suit le contrat **0.2**. Ces deux numéros désignent des choses différentes. Le jeu est publié sur GitHub Pages et fonctionne sans compte utilisateur ni serveur applicatif.
+La version du jeu est **0.5.0** et son interface de test (API), qui permet de piloter la partie depuis le navigateur, suit le contrat **0.2**. Ces deux numéros désignent des choses différentes. Le jeu est publié sur GitHub Pages et fonctionne sans compte utilisateur ni serveur applicatif. Les vérifications de la version 0.5.0 sont décrites ci-dessous ; les résultats historiques conservent leur date et leur version.
 
-Les règles apparaissent au-dessus du plateau. Sur ordinateur, les essais sont à gauche et la proposition à droite. Sur petit écran, la composition passe au-dessus de l’historique. Les couleurs portent aussi un nom et une abréviation.
+Les règles apparaissent au-dessus du plateau. Sur ordinateur, les essais sont à gauche et la proposition à droite. Sur petit écran, la composition passe au-dessus de l’historique. Les couleurs portent aussi un nom et une abréviation. Depuis la version 0.5.0, le code est révélé après une victoire ou une défaite en jeu normal. Il est de nouveau masqué au redémarrage. En mode ?test=1, il reste masqué conformément au contrat API 0.2.
 
 La partie est perdue lors de l’actualisation de la page. Le fonctionnement hors ligne, l’installation comme application et les bonus du robot et de la démonstration avec code imposé dans l’interface ne sont pas disponibles. Les deux bonus ont été reportés à la demande de l’utilisateur.
 
@@ -25,7 +25,7 @@ Pour jouer en ligne, aucune installation n’est nécessaire :
 
 Pour modifier une couleur, sélectionner son emplacement à nouveau. **Effacer cet emplacement** le vide ; **Nouvelle partie** efface toute la partie et tire un nouveau code.
 
-Au clavier : **Tab** parcourt les commandes, **Entrée** ou **Espace** active un bouton. Sur les emplacements, les flèches gauche/droite, **Début** et **Fin** déplacent la sélection.
+Au clavier : **Tab** parcourt les commandes, **Entrée** ou **Espace** active un bouton. Sur les emplacements, les flèches gauche/droite, **Début** et **Fin** déplacent la sélection. Sur la case qui a le focus, les touches **1 rouge, 2 bleu, 3 vert, 4 jaune, 5 orange, 6 violet** choisissent la couleur sans consommer d’essai. Les chiffres produits avec Maj sur un clavier AZERTY fonctionnent aussi. **Retour arrière** ou **Suppr** vide cette case. Ces raccourcis agissent uniquement lorsque le focus est sur un emplacement ; les combinaisons Ctrl, Alt et Cmd restent disponibles pour le navigateur.
 
 Pour jouer avec une copie du dépôt sur son ordinateur, ouvrir [index.html](index.html) dans le navigateur. Une adresse commençant par localhost désigne un service sur l’ordinateur du lecteur et ne remplace pas le lien public ci-dessus.
 
@@ -43,6 +43,10 @@ Chaque pion compte une seule fois : les bien placés d’abord, puis les mal pla
 Trouver les quatre positions donne la victoire, même au dixième essai. Après dix propositions non gagnantes, la partie est perdue. Les commandes ne permettent plus d’ajouter un essai après la fin.
 
 ## Vérifier le résultat
+
+### Mise à jour P07 et K02 — version 0.5.0
+
+À la demande de l’auteur, la révélation en fin de partie normale et les raccourcis de couleur ont été ajoutés. La [fiche P07/K02](docs/P07_K02.md) décrit les cas avant/après, les limites et la séparation avec le mode de test commun. Le 2 décembre 2026, les contrôles locaux de la version 0.5.0 ont donné **17 tests du moteur réussis**, dont le contrôle exhaustif des indices. La page tests/browser.html a donné **91 vérifications réussies, 0 échec** dans le navigateur intégré de Codex, avec les scénarios de l’API et des deux évolutions.
 
 ### Contrôles dans le navigateur
 
@@ -113,7 +117,7 @@ J’ai essayé le jeu d’un camarade et je n’ai pas rencontré de problème d
 
 Les vérifications réalisées ne prouvent pas l’absence de tout défaut. Mon essai sur smartphone est rattaché à la version **0.4.0**, après le réagencement du **11 novembre 2026**. Mes choix d’ergonomie et mon retour sur le jeu d’un camarade sont également décrits ci-dessus.
 
-Un essai avec lecteur d’écran reste non réalisé. Le rapport d’évaluation de J1 apporte une vérification externe : 97 résultats sur cinq configurations utilisant Chromium, Firefox et WebKit, dont deux formats tactiles simulés ; 91 réussites, 6 observations et aucun écart. Ces essais viennent de l’évaluation, pas de mes essais personnels. Les observations portent sur le secret masqué après défaite et l’absence de raccourcis de couleur, qui ne sont pas des exigences communes. Firefox sur téléphone réel a bien été essayé personnellement, comme indiqué ci-dessus.
+Un essai avec lecteur d’écran reste non réalisé. Le rapport d’évaluation de J1 apporte une vérification externe : 97 résultats sur cinq configurations utilisant Chromium, Firefox et WebKit, dont deux formats tactiles simulés ; 91 réussites, 6 observations et aucun écart. Ces essais viennent de l’évaluation, pas de mes essais personnels. Les observations portent sur le secret masqué après défaite et l’absence de raccourcis de couleur, qui ne sont pas des exigences communes. À ma demande, ces deux points ont ensuite été pris en compte dans la version 0.5.0, avec la réserve du mode ?test=1 pour la révélation. Firefox sur téléphone réel a bien été essayé personnellement, comme indiqué ci-dessus.
 
 Je n’ai rencontré aucun problème lors de mes essais de mon propre jeu. Aucun défaut fonctionnel nécessitant une correction du moteur n’a non plus été constaté lors de l’audit de l’API par Codex. Un contrôle susceptible de produire un faux positif a été renforcé dans les tests ; le détail figure dans l’historique. Le retour de J1 demande surtout d’illustrer une évolution réelle avec le même geste avant/après. La [fiche de comparaison](docs/EVOLUTION_INTERFACE.md) documente désormais le remplacement des listes déroulantes, avec le même essai rejoué le 2 décembre dans les versions 0.2.1 et 0.3.0, les captures et le bénéfice visuel observé. Le renforcement de l’assertion reste présenté comme une amélioration des tests ; aucune exécution rétrospective ne démontre qu’il corrigeait un défaut du jeu.
 
@@ -129,6 +133,7 @@ Je n’ai rencontré aucun problème lors de mes essais de mon propre jeu. Aucun
 | [AGENTS.md](AGENTS.md) | Consignes durables pour travailler avec Codex |
 | [docs/VERIFICATIONS.md](docs/VERIFICATIONS.md) | Historique des choix et preuves de vérification |
 | [docs/EVOLUTION_INTERFACE.md](docs/EVOLUTION_INTERFACE.md) | Comparaison réelle avant/après de la sélection des couleurs |
+| [docs/P07_K02.md](docs/P07_K02.md) | Révélation de fin de partie et raccourcis sur la case au focus |
 
 Sources pédagogiques fournies : *Projet — Code secret en couleurs*, édition 2.2, annexe **code-couleurs-1.0** ; *API commune de test*, contrat **0.2**, édition Google 1.5 ; *Évaluation du projet*, version 1.3 ; *Atelier 4 du 11 novembre 2026*, édition 1.25. Les documents pédagogiques ne sont pas publiés dans ce dépôt. L’énoncé et le contrat définissent les règles communes.
 
